@@ -1,0 +1,53 @@
+name: Build & Release Android APK (星光五年级)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Build Android APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Package APK file
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk XingGuang-Grade5-v1.0.0.apk
+          ls -lh XingGuang-Grade5-v1.0.0.apk
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XingGuang-Grade5-v1.0.0-apk
+          path: XingGuang-Grade5-v1.0.0.apk
+
+      - name: Publish Downloadable APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 XingGuang-Grade5-v1.0.0.apk --clobber
+          else
+            gh release create v1.0.0 XingGuang-Grade5-v1.0.0.apk \
+              --title "星光五年级 v1.0.0 安卓安装包 (APK)" \
+              --notes "小学生五年级期末复习与拍照错题分析工作台（内置免费端侧离线中文 OCR + 国内直连视觉大模型双引擎）。直接点击下方 XingGuang-Grade5-v1.0.0.apk 下载到安卓手机即可安装。"
+          fi

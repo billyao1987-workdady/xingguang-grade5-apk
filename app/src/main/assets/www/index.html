@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#5B5CE6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="星光五年级" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>星光五年级 · 期末复习与拍照错题分析工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="confetti-layer" aria-hidden="true"></div>
+  <div id="toast-container" aria-live="polite"></div>
+  <div id="sidebar-scrim" class="sidebar-scrim hidden" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Persistent Left Functional Sidebar (Desktop Full / Mobile Compact Rail + Expandable Drawer) -->
+    <aside class="sidebar" id="sidebar" aria-label="左侧功能栏">
+      <div class="sidebar-top-row">
+        <button class="mobile-expand-btn" id="btn-toggle-sidebar" title="展开/收起左侧功能栏" aria-label="展开或收起菜单">☰</button>
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="34" height="34">
+              <rect width="40" height="40" rx="11" fill="#5B5CE6"/>
+              <path d="M20 7l3.7 7.6 8.3 1.2-6 5.8 1.4 8.3L20 26l-7.4 3.9 1.4-8.3-6-5.8 8.3-1.2z" fill="#FFD43B"/>
+              <circle cx="17.5" cy="19.5" r="1.4" fill="#2B2D42"/>
+              <circle cx="22.5" cy="19.5" r="1.4" fill="#2B2D42"/>
+              <path d="M18 22.4c1.1 1 2.9 1 4 0" stroke="#2B2D42" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>星光五年级</h1>
+            <span class="brand-sub">期末提分工作台</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Mini Profile -->
+      <div class="profile-card" id="profile-card">
+        <div class="profile-top">
+          <div class="avatar-ring" id="sidebar-avatar"></div>
+          <div class="profile-meta">
+            <div class="profile-name-row">
+              <strong id="student-name-display">乐乐同学</strong>
+              <span class="level-pill" id="level-pill">Lv.5</span>
+            </div>
+            <div class="profile-grade" id="student-term-display">五年级上册 · 期末冲刺</div>
+          </div>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar-label">
+            <span id="xp-title">星光探索家</span>
+            <span id="xp-numbers">660 / 860 XP</span>
+          </div>
+          <div class="progress-track sm">
+            <div class="progress-fill xp" id="xp-bar-fill" style="width: 60%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grouped Functional Navigation -->
+      <nav class="nav-list" aria-label="主功能项">
+        <div class="nav-group-label">学习计划</div>
+        <button class="nav-item active" data-tab="daily">
+          <span class="nav-icon">🌅</span>
+          <span class="nav-label">今日学习</span>
+          <span class="nav-short">今日</span>
+          <span class="nav-badge" id="nav-badge-daily">0</span>
+        </button>
+        <button class="nav-item" data-tab="weekly">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label">每周学习</span>
+          <span class="nav-short">每周</span>
+          <span class="nav-badge soft" id="nav-badge-weekly">7天</span>
+        </button>
+        <button class="nav-item" data-tab="final">
+          <span class="nav-icon">🎯</span>
+          <span class="nav-label">期末复习</span>
+          <span class="nav-short">期末</span>
+          <span class="nav-badge soft" id="nav-badge-final">3科</span>
+        </button>
+
+        <div class="nav-group-label">错题与提分</div>
+        <button class="nav-item featured" data-tab="photo">
+          <span class="nav-icon">📷</span>
+          <span class="nav-label">拍照错题分析</span>
+          <span class="nav-short">拍错题</span>
+          <span class="nav-badge hot">新</span>
+        </button>
+        <button class="nav-item" data-tab="painpoints">
+          <span class="nav-icon">🔥</span>
+          <span class="nav-label">难点错题本</span>
+          <span class="nav-short">错题本</span>
+          <span class="nav-badge danger" id="nav-badge-pain">0</span>
+        </button>
+        <button class="nav-item" data-tab="skills">
+          <span class="nav-icon">🚀</span>
+          <span class="nav-label">技能提升营</span>
+          <span class="nav-short">提技能</span>
+          <span class="nav-badge accent">闯关</span>
+        </button>
+
+        <div class="nav-group-label">成长激励</div>
+        <button class="nav-item" data-tab="rewards">
+          <span class="nav-icon">🏅</span>
+          <span class="nav-label">星光小屋</span>
+          <span class="nav-short">小屋</span>
+          <span class="nav-badge gold" id="nav-badge-coins">120</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Utility Controls -->
+      <div class="sidebar-footer">
+        <button class="util-btn" id="btn-install-guide" title="部署到安卓手机">
+          <span>📱</span><span class="util-text">装手机</span>
+        </button>
+        <button class="util-btn" id="btn-sound-toggle" title="开关音效">
+          <span id="sound-icon">🔊</span><span class="util-text" id="sound-label">音效</span>
+        </button>
+        <button class="util-btn" id="btn-settings" title="学生与AI设置">
+          <span>⚙️</span><span class="util-text">设置</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Stage -->
+    <main class="main-stage">
+      <!-- Top Status Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="page-title">今日学习任务台</h2>
+          <p id="page-subtitle">每天攻克一小步，期末轻松拿高分</p>
+        </div>
+        <div class="topbar-pills">
+          <button class="stat-pill streak" id="pill-streak" title="连续打卡天数">
+            <span>🔥</span>
+            <strong id="top-streak">5天连胜</strong>
+          </button>
+          <button class="stat-pill coins" id="pill-coins" title="星光币可兑换奖励">
+            <span>🪙</span>
+            <strong id="top-coins">120 星币</strong>
+          </button>
+          <button class="stat-pill countdown" id="pill-countdown" title="点击修改期末考试日期">
+            <span>⏳</span>
+            <strong id="top-countdown">距期末 18 天</strong>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <div class="stage-content" id="stage-content">
+        <!-- Rendered by app.js -->
+      </div>
+    </main>
+
+    <!-- Right Context Companion Panel -->
+    <aside class="right-panel">
+      <!-- Mascot Companion Card -->
+      <section class="panel-card mascot-card">
+        <div class="mascot-header">
+          <span class="tag-pill purple">学习搭档 · 星宝</span>
+          <span class="mood-pill" id="mascot-mood">元气满满</span>
+        </div>
+        <div class="mascot-stage" id="mascot-stage"></div>
+        <div class="speech-bubble" id="mascot-speech">
+          拍一张错题照，我立刻帮你找出薄弱环节并出 3 道专属巩固题！
+        </div>
+        <div class="mascot-actions">
+          <button class="btn-soft sm" id="btn-cheer">✨ 鼓励一下</button>
+          <button class="btn-primary sm" id="btn-quick-photo">📷 拍错题诊弱项</button>
+        </div>
+      </section>
+
+      <!-- 7-Day Streak & Weekly Donut -->
+      <section class="panel-card">
+        <div class="card-head-row">
+          <h3>本周学习节奏</h3>
+          <span class="muted-text" id="weekly-pct-label">0%</span>
+        </div>
+        <div class="donut-row">
+          <div class="donut-wrap" id="weekly-donut"></div>
+          <div class="donut-stats">
+            <div class="mini-stat">
+              <span class="dot indigo"></span>
+              <span>已完成 <strong id="weekly-done-count">0</strong> 项</span>
+            </div>
+            <div class="mini-stat">
+              <span class="dot coral"></span>
+              <span>待攻坚痛点 <strong id="right-pain-count">0</strong> 个</span>
+            </div>
+            <div class="mini-stat">
+              <span class="dot mint"></span>
+              <span>专注累计 <strong id="right-focus-mins">0</strong> 分钟</span>
+            </div>
+          </div>
+        </div>
+        <div class="week-dots" id="week-streak-dots"></div>
+      </section>
+
+      <!-- 6-Dimension Grade 5 Capability Radar -->
+      <section class="panel-card">
+        <div class="card-head-row">
+          <h3>五年级核心能力图谱</h3>
+          <span class="tag-pill mint">动态成长</span>
+        </div>
+        <div class="radar-wrap" id="skill-radar"></div>
+        <p class="radar-tip" id="radar-tip">多练「方程思维」和「审题细心」，能最快拉高期末总分哦！</p>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">标题</h3>
+        <button class="modal-close" id="modal-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

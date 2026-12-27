@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B5CE6"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="410" cy="110" r="68" fill="#FFFFFF" opacity="0.10"/>
+  <circle cx="96" cy="410" r="88" fill="#FFFFFF" opacity="0.08"/>
+  <!-- Little Graduation Cap Accent -->
+  <polygon points="256,74 348,110 256,146 164,110" fill="#23263B"/>
+  <rect x="210" y="122" width="92" height="24" rx="10" fill="#374151"/>
+  <line x1="334" y1="115" x2="340" y2="162" stroke="#FFD43B" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="340" cy="168" r="10" fill="#FFD43B"/>
+  <!-- Cute Star Mascot -->
+  <path d="M256 144l38 78 86 12-62 60 15 86-77-40-77 40 15-86-62-60 86-12z" fill="url(#star)" stroke="#FFF7D6" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="228" cy="264" r="13" fill="#23263B"/>
+  <circle cx="232" cy="260" r="4.5" fill="#FFFFFF"/>
+  <circle cx="284" cy="264" r="13" fill="#23263B"/>
+  <circle cx="288" cy="260" r="4.5" fill="#FFFFFF"/>
+  <!-- Cheeks -->
+  <ellipse cx="206" cy="284" rx="12" ry="7" fill="#FF7675" opacity="0.55"/>
+  <ellipse cx="306" cy="284" rx="12" ry="7" fill="#FF7675" opacity="0.55"/>
+  <!-- Smile -->
+  <path d="M238 294 Q256 312 274 294" stroke="#23263B" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <!-- Grade 5 Pill -->
+  <rect x="172" y="396" width="168" height="54" rx="27" fill="#FFFFFF"/>
+  <text x="256" y="432" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" font-weight="800" fill="#5B5CE6">五年级</text>
+</svg>
