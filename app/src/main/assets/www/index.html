@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#5B5CE6" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF7F0" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <title>星光五年级 · 期末复习与拍照错题分析工作台</title>
+  <title>星光五年级 · 期末复习与拍照错题工作台</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -19,19 +19,37 @@
   <div id="toast-container" aria-live="polite"></div>
   <div id="sidebar-scrim" class="sidebar-scrim hidden" aria-hidden="true"></div>
 
+  <!-- Mobile Top App Bar (visible on Android Phone < 900px) -->
+  <header class="mobile-appbar" id="mobile-appbar">
+    <button class="appbar-menu-btn" id="btn-open-drawer" aria-label="打开左侧功能栏">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="15" y2="18"/>
+      </svg>
+      <span>功能</span>
+    </button>
+    <div class="appbar-title" id="mobile-page-title">今日学习</div>
+    <div class="appbar-right">
+      <button class="mini-chip gold" id="m-pill-coins" aria-label="星光币">
+        <span class="chip-dot gold"></span><span id="m-top-coins">120</span>
+      </button>
+      <button class="mini-chip indigo" id="m-pill-countdown" aria-label="期末倒计时">
+        <span id="m-top-countdown">18天</span>
+      </button>
+    </div>
+  </header>
+
   <div class="app-shell">
-    <!-- Persistent Left Functional Sidebar (Desktop Full / Mobile Compact Rail + Expandable Drawer) -->
+    <!-- Left Functional Sidebar (Docked on Desktop/Tablet; Smooth Slide-Out Drawer on Android Phone) -->
     <aside class="sidebar" id="sidebar" aria-label="左侧功能栏">
       <div class="sidebar-top-row">
-        <button class="mobile-expand-btn" id="btn-toggle-sidebar" title="展开/收起左侧功能栏" aria-label="展开或收起菜单">☰</button>
         <div class="brand">
           <div class="brand-logo" aria-hidden="true">
             <svg viewBox="0 0 40 40" width="34" height="34">
               <rect width="40" height="40" rx="11" fill="#5B5CE6"/>
               <path d="M20 7l3.7 7.6 8.3 1.2-6 5.8 1.4 8.3L20 26l-7.4 3.9 1.4-8.3-6-5.8 8.3-1.2z" fill="#FFD43B"/>
-              <circle cx="17.5" cy="19.5" r="1.4" fill="#2B2D42"/>
-              <circle cx="22.5" cy="19.5" r="1.4" fill="#2B2D42"/>
-              <path d="M18 22.4c1.1 1 2.9 1 4 0" stroke="#2B2D42" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <circle cx="17.5" cy="19.5" r="1.4" fill="#23263B"/>
+              <circle cx="22.5" cy="19.5" r="1.4" fill="#23263B"/>
+              <path d="M18 22.4c1.1 1 2.9 1 4 0" stroke="#23263B" stroke-width="1.5" stroke-linecap="round" fill="none"/>
             </svg>
           </div>
           <div class="brand-text">
@@ -39,6 +57,7 @@
             <span class="brand-sub">期末提分工作台</span>
           </div>
         </div>
+        <button class="drawer-close-btn" id="btn-close-drawer" aria-label="收起左侧功能栏">✕</button>
       </div>
 
       <!-- Student Mini Profile -->
@@ -65,73 +84,77 @@
       </div>
 
       <!-- Grouped Functional Navigation -->
-      <nav class="nav-list" aria-label="主功能项">
+      <nav class="nav-list" aria-label="全部功能项">
         <div class="nav-group-label">学习计划</div>
         <button class="nav-item active" data-tab="daily">
-          <span class="nav-icon">🌅</span>
+          <span class="nav-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
           <span class="nav-label">今日学习</span>
-          <span class="nav-short">今日</span>
           <span class="nav-badge" id="nav-badge-daily">0</span>
         </button>
         <button class="nav-item" data-tab="weekly">
-          <span class="nav-icon">📅</span>
+          <span class="nav-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
           <span class="nav-label">每周学习</span>
-          <span class="nav-short">每周</span>
           <span class="nav-badge soft" id="nav-badge-weekly">7天</span>
         </button>
         <button class="nav-item" data-tab="final">
-          <span class="nav-icon">🎯</span>
+          <span class="nav-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          </span>
           <span class="nav-label">期末复习</span>
-          <span class="nav-short">期末</span>
           <span class="nav-badge soft" id="nav-badge-final">3科</span>
         </button>
 
         <div class="nav-group-label">错题与提分</div>
         <button class="nav-item featured" data-tab="photo">
-          <span class="nav-icon">📷</span>
+          <span class="nav-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </span>
           <span class="nav-label">拍照错题分析</span>
-          <span class="nav-short">拍错题</span>
-          <span class="nav-badge hot">新</span>
+          <span class="nav-badge hot">推荐</span>
         </button>
         <button class="nav-item" data-tab="painpoints">
-          <span class="nav-icon">🔥</span>
+          <span class="nav-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
           <span class="nav-label">难点错题本</span>
-          <span class="nav-short">错题本</span>
           <span class="nav-badge danger" id="nav-badge-pain">0</span>
         </button>
         <button class="nav-item" data-tab="skills">
-          <span class="nav-icon">🚀</span>
+          <span class="nav-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
           <span class="nav-label">技能提升营</span>
-          <span class="nav-short">提技能</span>
           <span class="nav-badge accent">闯关</span>
         </button>
 
-        <div class="nav-group-label">成长激励</div>
+        <div class="nav-group-label">成长与奖励</div>
         <button class="nav-item" data-tab="rewards">
-          <span class="nav-icon">🏅</span>
+          <span class="nav-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg>
+          </span>
           <span class="nav-label">星光小屋</span>
-          <span class="nav-short">小屋</span>
           <span class="nav-badge gold" id="nav-badge-coins">120</span>
         </button>
       </nav>
 
       <!-- Bottom Utility Controls -->
       <div class="sidebar-footer">
-        <button class="util-btn" id="btn-install-guide" title="部署到安卓手机">
-          <span>📱</span><span class="util-text">装手机</span>
-        </button>
         <button class="util-btn" id="btn-sound-toggle" title="开关音效">
-          <span id="sound-icon">🔊</span><span class="util-text" id="sound-label">音效</span>
+          <span id="sound-icon">🔊</span><span id="sound-label">音效</span>
         </button>
         <button class="util-btn" id="btn-settings" title="学生与AI设置">
-          <span>⚙️</span><span class="util-text">设置</span>
+          <span>⚙️</span><span>设置</span>
         </button>
       </div>
     </aside>
 
     <!-- Main Content Stage -->
     <main class="main-stage">
-      <!-- Top Status Header -->
+      <!-- Desktop Top Status Header (hidden on phone where mobile-appbar is used) -->
       <header class="topbar">
         <div class="topbar-left">
           <h2 id="page-title">今日学习任务台</h2>
@@ -154,14 +177,11 @@
       </header>
 
       <!-- Dynamic View Container -->
-      <div class="stage-content" id="stage-content">
-        <!-- Rendered by app.js -->
-      </div>
+      <div class="stage-content" id="stage-content"></div>
     </main>
 
-    <!-- Right Context Companion Panel -->
-    <aside class="right-panel">
-      <!-- Mascot Companion Card -->
+    <!-- Desktop Right Context Companion Panel (Hidden on narrow mobile so pages stay clean & focused) -->
+    <aside class="right-panel" id="right-panel">
       <section class="panel-card mascot-card">
         <div class="mascot-header">
           <span class="tag-pill purple">学习搭档 · 星宝</span>
@@ -172,12 +192,11 @@
           拍一张错题照，我立刻帮你找出薄弱环节并出 3 道专属巩固题！
         </div>
         <div class="mascot-actions">
-          <button class="btn-soft sm" id="btn-cheer">✨ 鼓励一下</button>
-          <button class="btn-primary sm" id="btn-quick-photo">📷 拍错题诊弱项</button>
+          <button class="btn-soft sm" id="btn-cheer">鼓励一下</button>
+          <button class="btn-primary sm" id="btn-quick-photo">拍照诊弱项</button>
         </div>
       </section>
 
-      <!-- 7-Day Streak & Weekly Donut -->
       <section class="panel-card">
         <div class="card-head-row">
           <h3>本周学习节奏</h3>
@@ -186,34 +205,50 @@
         <div class="donut-row">
           <div class="donut-wrap" id="weekly-donut"></div>
           <div class="donut-stats">
-            <div class="mini-stat">
-              <span class="dot indigo"></span>
-              <span>已完成 <strong id="weekly-done-count">0</strong> 项</span>
-            </div>
-            <div class="mini-stat">
-              <span class="dot coral"></span>
-              <span>待攻坚痛点 <strong id="right-pain-count">0</strong> 个</span>
-            </div>
-            <div class="mini-stat">
-              <span class="dot mint"></span>
-              <span>专注累计 <strong id="right-focus-mins">0</strong> 分钟</span>
-            </div>
+            <div class="mini-stat"><span class="dot indigo"></span><span>已完成 <strong id="weekly-done-count">0</strong> 项</span></div>
+            <div class="mini-stat"><span class="dot coral"></span><span>待攻坚 <strong id="right-pain-count">0</strong> 题</span></div>
+            <div class="mini-stat"><span class="dot mint"></span><span>专注 <strong id="right-focus-mins">0</strong> 分钟</span></div>
           </div>
         </div>
         <div class="week-dots" id="week-streak-dots"></div>
       </section>
 
-      <!-- 6-Dimension Grade 5 Capability Radar -->
       <section class="panel-card">
         <div class="card-head-row">
           <h3>五年级核心能力图谱</h3>
           <span class="tag-pill mint">动态成长</span>
         </div>
         <div class="radar-wrap" id="skill-radar"></div>
-        <p class="radar-tip" id="radar-tip">多练「方程思维」和「审题细心」，能最快拉高期末总分哦！</p>
+        <p class="radar-tip" id="radar-tip">多练薄弱项，能最快拉高期末总分哦！</p>
       </section>
     </aside>
   </div>
+
+  <!-- Mobile Bottom Quick-Switch Tab Bar (visible < 900px) -->
+  <nav class="mobile-bottom-bar" aria-label="底部快捷导航">
+    <button class="mb-tab active" data-tab="daily">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+      <span>今日</span>
+    </button>
+    <button class="mb-tab" data-tab="final">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+      <span>期末</span>
+    </button>
+    <button class="mb-tab center-cam" data-tab="photo">
+      <span class="cam-fab">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </span>
+      <span>拍错题</span>
+    </button>
+    <button class="mb-tab" data-tab="painpoints">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>错题本</span>
+    </button>
+    <button class="mb-tab" data-tab="skills">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>提技能</span>
+    </button>
+  </nav>
 
   <!-- Modal Container -->
   <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">

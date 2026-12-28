@@ -703,7 +703,7 @@
       .join("");
 
     return `
-      <svg viewBox="0 0 264 210" width="256" height="202">
+      <svg viewBox="0 0 264 210" style="width:100%;max-width:250px;height:auto;display:block;margin:0 auto;">
         ${gridPolys}
         ${axes}
         <polygon points="${dataPts}" fill="rgba(91,92,230,0.22)" stroke="#5B5CE6" stroke-width="2.2"/>
@@ -716,7 +716,7 @@
   function renderScoreChartSVG() {
     const exams = state.mockExams;
     if (!exams.length) return `<p class="muted-text">暂无模拟考记录，点击右上角录入成绩吧！</p>`;
-    const w = Math.max(460, exams.length * 130);
+    const w = Math.max(320, exams.length * 105);
     const h = 190;
     const padL = 40;
     const padR = 26;
@@ -739,9 +739,9 @@
       .join("");
 
     const series = [
-      { key: "math", color: "#2E86DE" },
-      { key: "chinese", color: "#F05D5E" },
-      { key: "english", color: "#12B76A" }
+      { key: "english", color: "#12A150", dy: -11, dx: 0 },
+      { key: "math", color: "#257CE2", dy: 14, dx: -10 },
+      { key: "chinese", color: "#E5484D", dy: 14, dx: 12 }
     ];
 
     const lines = series
@@ -752,12 +752,12 @@
             const cx = xOf(i);
             const cy = yOf(e[s.key]);
             return `
-              <circle cx="${cx}" cy="${cy}" r="4.5" fill="${s.color}" stroke="#FFF" stroke-width="2"/>
-              <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${s.color}">${e[s.key]}</text>
+              <circle cx="${cx}" cy="${cy}" r="4" fill="${s.color}" stroke="#FFF" stroke-width="1.8"/>
+              <text x="${cx + s.dx}" y="${cy + s.dy}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${s.color}">${e[s.key]}</text>
             `;
           })
           .join("");
-        return `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>${circles}`;
+        return `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${circles}`;
       })
       .join("");
 
@@ -821,6 +821,10 @@
     document.getElementById("top-streak").textContent = `${state.streak}天连胜`;
     document.getElementById("top-coins").textContent = `${state.coins} 星币`;
     document.getElementById("top-countdown").textContent = `距期末 ${getCountdownDays()} 天`;
+    const mCoins = document.getElementById("m-top-coins");
+    const mCd = document.getElementById("m-top-countdown");
+    if (mCoins) mCoins.textContent = `${state.coins}`;
+    if (mCd) mCd.textContent = `期末${getCountdownDays()}天`;
 
     const pendingDaily = state.dailyTasks.filter((t) => !t.done).length;
     const redPains = state.mistakes.filter((m) => m.status !== "green").length;
@@ -828,7 +832,7 @@
     document.getElementById("nav-badge-pain").textContent = `${redPains}题`;
     document.getElementById("nav-badge-coins").textContent = `${state.coins}`;
 
-    document.querySelectorAll(".nav-item").forEach((btn) => {
+    document.querySelectorAll(".nav-item, .mb-tab").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
     });
 
@@ -884,6 +888,17 @@
     const [t, sub] = titles[state.activeTab] || titles.daily;
     document.getElementById("page-title").textContent = t;
     document.getElementById("page-subtitle").textContent = sub;
+    const mobileShortTitles = {
+      daily: "今日学习",
+      weekly: "每周计划",
+      final: "期末复习",
+      photo: "拍照错题分析",
+      painpoints: "难点错题本",
+      skills: "技能提升营",
+      rewards: "星光小屋"
+    };
+    const mTitle = document.getElementById("mobile-page-title");
+    if (mTitle) mTitle.textContent = mobileShortTitles[state.activeTab] || "星光五年级";
 
     const stage = document.getElementById("stage-content");
     if (state.activeTab === "daily") stage.innerHTML = viewDaily();
@@ -1086,7 +1101,7 @@
           <h3>📷 拍一张错题，精准揪出薄弱项！</h3>
           <p>双引擎加持：APK 内置免费端侧离线中文 OCR，并可选配国内直连视觉大模型（智谱 / 通义 / 豆包 / Gemini）深度批改！</p>
         </div>
-        <div class="hero-metrics">
+        <div class="hero-metrics cols-2">
           <div class="hero-metric-box"><strong>${(state.photoHistory || []).length}</strong><span>累计析题</span></div>
           <div class="hero-metric-box"><strong>${aiOnlineReady ? "AI视觉" : nativeOcrReady ? "端侧OCR" : "离线版"}</strong><span>当前引擎</span></div>
         </div>
@@ -1139,7 +1154,7 @@
           </div>
           <div class="form-field">
             <label>题干文字 / 错因线索（APK 拍照会自动离线识字填入）</label>
-            <input class="form-input" id="photo-note-input" value="${escHtml(photoDraft.noteText)}" placeholder="${photoDraft.ocrRunning ? "正在用端侧离线 OCR 识别试卷文字..." : "如：三角形面积、列方程、植树、说明文、三单"}" />
+            <textarea class="form-textarea" rows="2" id="photo-note-input" placeholder="${photoDraft.ocrRunning ? "正在用端侧离线 OCR 识别试卷文字..." : "如：三角形面积、列方程、植树、说明文、三单"}">${escHtml(photoDraft.noteText)}</textarea>
           </div>
         </div>
 
@@ -1220,7 +1235,7 @@
       <section class="hero-banner">
         <div class="hero-copy">
           <h3>嗨，${escHtml(state.profile.name)}！今天也要能量满满 ✨</h3>
-          <p>今日任务已完成 ${done}/${total} 项；遇到错题可直接点左侧「📷 拍错题」定位弱项！</p>
+          <p>今日任务已完成 ${done}/${total} 项；遇到错题可直接点「📷 拍错题」定位弱项并做巩固题！</p>
         </div>
         <div class="hero-metrics">
           <div class="hero-metric-box"><strong>${pct}%</strong><span>今日进度</span></div>
@@ -1333,7 +1348,7 @@
           <h3>📅 本周学习节奏总览</h3>
           <p>周一至周五稳抓同步难点，周六模拟演练，周日错题清零！</p>
         </div>
-        <div class="hero-metrics">
+        <div class="hero-metrics cols-2">
           <div class="hero-metric-box"><strong>${doneAll}/${allWeekly.length}</strong><span>本周任务</span></div>
           <div class="hero-metric-box"><strong>${pctAll}%</strong><span>周达成率</span></div>
         </div>
@@ -1414,10 +1429,18 @@
           <h3>🎯 五年级期末冲刺 · 还有 ${getCountdownDays()} 天</h3>
           <p>目标日期：${state.profile.examDate} · 逐个点亮核心考点，期末稳拿高分！</p>
         </div>
-        <div class="hero-metrics">
+        <div class="hero-metrics cols-2">
           <div class="hero-metric-box"><strong>${masteredCnt}/${allKps.length}</strong><span>考点掌握</span></div>
           <div class="hero-metric-box"><strong>${totalPct}%</strong><span>总复习度</span></div>
         </div>
+      </section>
+
+      <section class="card mobile-companion-card">
+        <div class="section-header">
+          <h3>🎯 五年级核心能力图谱</h3>
+          <span class="tag-pill mint">动态成长</span>
+        </div>
+        <div class="radar-wrap">${renderRadarSVG()}</div>
       </section>
 
       <section class="card">
@@ -1525,7 +1548,7 @@
       </section>
 
       <section class="card">
-        <div class="section-header">
+        <div class="section-header" style="flex-direction:column;align-items:stretch;gap:10px;">
           <div class="filter-row">
             ${[
               ["all", "全部"],
@@ -1538,22 +1561,25 @@
                   `<button class="preset-chip ${state.mistakeStatusFilter === k ? "active" : ""}" data-action="filter-m-status" data-val="${k}">${label}</button>`
               )
               .join("")}
-            <span style="color:#DDD;">|</span>
-            ${[
-              ["all", "全科"],
-              ["math", "数学"],
-              ["chinese", "语文"],
-              ["english", "英语"]
-            ]
-              .map(
-                ([k, label]) =>
-                  `<button class="preset-chip ${state.mistakeSubjectFilter === k ? "active" : ""}" data-action="filter-m-subj" data-val="${k}">${label}</button>`
-              )
-              .join("")}
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-soft sm" data-action="go-photo-tab">📷 拍照析题录入</button>
-            <button class="btn-primary sm" data-action="open-add-mistake">➕ 手动录入</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div class="filter-row">
+              ${[
+                ["all", "全科"],
+                ["math", "数学"],
+                ["chinese", "语文"],
+                ["english", "英语"]
+              ]
+                .map(
+                  ([k, label]) =>
+                    `<button class="preset-chip ${state.mistakeSubjectFilter === k ? "active" : ""}" data-action="filter-m-subj" data-val="${k}">${label}</button>`
+                )
+                .join("")}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-soft sm" data-action="go-photo-tab">📷 拍照录入</button>
+              <button class="btn-primary sm" data-action="open-add-mistake">➕ 手动录入</button>
+            </div>
           </div>
         </div>
         <div class="task-list">
@@ -1595,7 +1621,7 @@
           <h3>🚀 五年级核心技能提升营</h3>
           <p>针对计算准确率、几何转化、阅读答题模板、英语语法四大硬核技能，短时高频特训！</p>
         </div>
-        <div class="hero-metrics">
+        <div class="hero-metrics cols-2">
           <div class="hero-metric-box"><strong>${state.stats.campsDone}</strong><span>已通关</span></div>
           <div class="hero-metric-box"><strong>4大营</strong><span>全科覆盖</span></div>
         </div>
@@ -1733,7 +1759,7 @@
           <h3>🏅 星光小屋 · 积分兑换与成长勋章</h3>
           <p>每一次认真复习和错题巩固都能赚星币！和爸爸妈妈一起约定心愿券吧！</p>
         </div>
-        <div class="hero-metrics">
+        <div class="hero-metrics cols-2">
           <div class="hero-metric-box"><strong>${state.coins}</strong><span>当前星币</span></div>
           <div class="hero-metric-box"><strong>${DATA.badges.filter((b) => b.check(state)).length}/${DATA.badges.length}</strong><span>点亮勋章</span></div>
         </div>
@@ -2699,7 +2725,12 @@
     });
   }
 
-  // ---- Mobile Left Sidebar Drawer Toggle ----
+  // ---- Mobile Left Sidebar Drawer Toggle & Left-Edge Swipe ----
+  function openMobileSidebar() {
+    document.getElementById("sidebar")?.classList.add("expanded");
+    document.getElementById("sidebar-scrim")?.classList.remove("hidden");
+  }
+
   function closeMobileSidebar() {
     document.getElementById("sidebar")?.classList.remove("expanded");
     document.getElementById("sidebar-scrim")?.classList.add("hidden");
@@ -2717,33 +2748,49 @@
       deferredInstallPrompt = e;
     });
 
-    const toggleBtn = document.getElementById("btn-toggle-sidebar");
+    const openBtn = document.getElementById("btn-open-drawer");
+    const closeBtn = document.getElementById("btn-close-drawer");
     const scrim = document.getElementById("sidebar-scrim");
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        const sb = document.getElementById("sidebar");
-        const willExpand = !sb.classList.contains("expanded");
-        sb.classList.toggle("expanded", willExpand);
-        scrim.classList.toggle("hidden", !willExpand);
-      });
-    }
+    if (openBtn) openBtn.addEventListener("click", openMobileSidebar);
+    if (closeBtn) closeBtn.addEventListener("click", closeMobileSidebar);
     if (scrim) scrim.addEventListener("click", closeMobileSidebar);
 
-    document.querySelectorAll(".nav-item").forEach((btn) => {
+    // Swipe right from left edge to open left functional sidebar on Android phone
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+      if (touchStartX < 36 && dx > 56 && dy < 45) openMobileSidebar();
+      if (dx < -60 && dy < 45 && document.getElementById("sidebar")?.classList.contains("expanded")) closeMobileSidebar();
+    }, { passive: true });
+
+    document.querySelectorAll(".nav-item, .mb-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeQuiz = null;
         state.activeTab = btn.dataset.tab;
         saveState();
         closeMobileSidebar();
         renderView();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
       });
     });
 
-    document.getElementById("btn-install-guide").addEventListener("click", () => {
-      closeMobileSidebar();
-      openAndroidInstallModal();
-    });
+    const installBtn = document.getElementById("btn-install-guide");
+    if (installBtn) {
+      installBtn.addEventListener("click", () => {
+        closeMobileSidebar();
+        openAndroidInstallModal();
+      });
+    }
 
     document.getElementById("btn-sound-toggle").addEventListener("click", () => {
       state.soundOn = !state.soundOn;
@@ -2756,8 +2803,13 @@
       closeMobileSidebar();
       openSettingsModal();
     });
-    document.getElementById("pill-countdown").addEventListener("click", openSettingsModal);
-    document.getElementById("pill-coins").addEventListener("click", () => {
+    document.getElementById("pill-countdown")?.addEventListener("click", openSettingsModal);
+    document.getElementById("m-pill-countdown")?.addEventListener("click", openSettingsModal);
+    document.getElementById("pill-coins")?.addEventListener("click", () => {
+      state.activeTab = "rewards";
+      renderView();
+    });
+    document.getElementById("m-pill-coins")?.addEventListener("click", () => {
       state.activeTab = "rewards";
       renderView();
     });

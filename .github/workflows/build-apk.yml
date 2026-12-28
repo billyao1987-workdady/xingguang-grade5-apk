@@ -31,23 +31,23 @@ jobs:
 
       - name: Package APK file
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk XingGuang-Grade5-v1.0.0.apk
-          ls -lh XingGuang-Grade5-v1.0.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk XingGuang-Grade5-v1.1.0.apk
+          ls -lh XingGuang-Grade5-v1.1.0.apk
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: XingGuang-Grade5-v1.0.0-apk
-          path: XingGuang-Grade5-v1.0.0.apk
+          name: XingGuang-Grade5-v1.1.0-apk
+          path: XingGuang-Grade5-v1.1.0.apk
 
       - name: Publish Downloadable APK to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release upload v1.0.0 XingGuang-Grade5-v1.0.0.apk --clobber
+          if gh release view v1.1.0 >/dev/null 2>&1; then
+            gh release upload v1.1.0 XingGuang-Grade5-v1.1.0.apk --clobber
           else
-            gh release create v1.0.0 XingGuang-Grade5-v1.0.0.apk \
-              --title "星光五年级 v1.0.0 安卓安装包 (APK)" \
-              --notes "小学生五年级期末复习与拍照错题分析工作台（内置免费端侧离线中文 OCR + 国内直连视觉大模型双引擎）。直接点击下方 XingGuang-Grade5-v1.0.0.apk 下载到安卓手机即可安装。"
+            gh release create v1.1.0 XingGuang-Grade5-v1.1.0.apk \
+              --title "星光五年级 v1.1.0 安卓安装包（手机端界面全面重构版）" \
+              --notes "v1.1.0 重磅优化：① 100% 全宽手机排版彻底消除挤压裁切；② 适配鸿蒙/小米/OPPO/vivo/Noto 安卓原生中文字体并锁定 WebView 缩放与状态栏安全区；③ 顶部一键展开左侧完整功能栏（支持屏幕左边缘右滑唤出）+ 底部单手快捷导航栏（含居中拍照错题按钮）；④ 内置免费端侧离线中文 OCR + 国内直连视觉大模型双引擎。点击下方 XingGuang-Grade5-v1.1.0.apk 下载直接覆盖安装即可。"
           fi
